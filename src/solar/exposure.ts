@@ -1,5 +1,6 @@
 import { eastNorthOffset } from "../scene/geo";
 import type { GeoPosition } from "../scene/types";
+import { horizonBlocks, type HorizonProfile } from "./horizon";
 import { solarPosition } from "./solarPosition";
 
 /**
@@ -108,22 +109,51 @@ export function sunTimeline(
   };
 }
 
+/**
+ * The one place a sample is judged lit or blocked.
+ *
+ * Terrain is tested first because it is a single array lookup, where a box
+ * needs a ray/slab solve per occluder. Both answer the same question and
+ * either can veto; keeping the decision here is what stops the rule drifting
+ * apart between the per-point and whole-field paths.
+ *
+ * `horizon` absent means terrain was not supplied, which leaves behaviour
+ * exactly as it was before terrain was modelled at all.
+ */
+function sampleBlocked(
+  point: GeoPosition,
+  occluders: BoxOccluder[],
+  azimuthDeg: number,
+  altitudeDeg: number,
+  horizon: HorizonProfile | undefined,
+): boolean {
+  if (horizon && horizonBlocks(horizon, azimuthDeg, altitudeDeg)) return true;
+  for (const occluder of occluders) {
+    if (occludes(occluder, point, azimuthDeg, altitudeDeg)) return true;
+  }
+  return false;
+}
+
 /** Minutes of direct sun for one point against a prepared timeline. */
 export function directSunMinutes(
   point: GeoPosition,
   occluders: BoxOccluder[],
   timeline: SunTimeline,
+  horizon?: HorizonProfile,
 ): number {
   let minutes = 0;
   for (const sample of timeline.samples) {
-    let blocked = false;
-    for (const occluder of occluders) {
-      if (occludes(occluder, point, sample.azimuthDeg, sample.altitudeDeg)) {
-        blocked = true;
-        break;
-      }
+    if (
+      !sampleBlocked(
+        point,
+        occluders,
+        sample.azimuthDeg,
+        sample.altitudeDeg,
+        horizon,
+      )
+    ) {
+      minutes += timeline.sampleIntervalMinutes;
     }
-    if (!blocked) minutes += timeline.sampleIntervalMinutes;
   }
   return minutes;
 }
@@ -133,14 +163,19 @@ export function exposureFor(
   point: GeoPosition,
   occluders: BoxOccluder[],
   timeline: SunTimeline,
+  horizon?: HorizonProfile,
 ): PointExposure {
   const step = timeline.sampleIntervalMinutes;
   const intervals: ExposureInterval[] = [];
   let sunMinutes = 0;
 
   for (const sample of timeline.samples) {
-    const blocked = occluders.some((occluder) =>
-      occludes(occluder, point, sample.azimuthDeg, sample.altitudeDeg),
+    const blocked = sampleBlocked(
+      point,
+      occluders,
+      sample.azimuthDeg,
+      sample.altitudeDeg,
+      horizon,
     );
     if (!blocked) sunMinutes += step;
 
@@ -179,8 +214,9 @@ export function pointExposure(
   occluders: BoxOccluder[],
   date: Date,
   options: ExposureOptions,
+  horizon?: HorizonProfile,
 ): PointExposure {
-  return exposureFor(point, occluders, sunTimeline(point, date, options));
+  return exposureFor(point, occluders, sunTimeline(point, date, options), horizon);
 }
 
 /**
