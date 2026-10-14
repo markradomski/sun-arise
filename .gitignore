@@ -5,3 +5,13 @@ dist
 .env.local
 
 .claude/claude.md
+
+docs/audits/SUN_ARISE_FEATURE_INVENTORY.md
+
+docs/audits/SUN_ARISE_ROADMAP.md
+
+docs/design/TERRAIN_AWARE_EXPOSURE.md
+
+docs/design/TERRAIN_AWARE_EXPOSURE_PHASE_1_2.md
+
+docs/design/TERRAIN_AWARE_EXPOSURE_PHASE_3A.md
