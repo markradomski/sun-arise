@@ -1,0 +1,105 @@
+{
+  "note": "Phase 3B results preserved at user request. Recovered from the browser session and from logged stage output. The page's module-level `results` object lost convergence/candidates/summary/sharedRefinement when HMR reloaded the edited modules; those values are reproduced here from the stage output captured at the time they ran.",
+  "recommendedConfig": {
+    "description": "30 m shared coarse grid (8 km) + 2.5 m shared fine grid (100 m refine radius), combined by distance-partitioned max",
+    "sites": 4,
+    "observationPoints": 20,
+    "pooledAngular": { "count": 2540, "medianDeg": 0.039, "p95Deg": 0.23, "maxDeg": 1.123, "withinHalfDegPct": 99.3 },
+    "exposure": { "samples": 60, "maxErrorMinutes": 5, "within5Pct": 100, "within10Pct": 100 },
+    "worstPoint": { "id": "st-patricks-valley@25", "p95Deg": 0.536, "maxDeg": 1.123, "discontinuityBins": 18, "maxMinuteErr": 0 },
+    "perf": [
+      { "site": "hobart-kunanyi", "coarseMs": 3370, "coarseTiles": 1036, "coarseSamples": 292681, "coarseKB": 1143.3, "fineMs": 300, "fineTiles": 4, "fineSamples": 15625, "fineKB": 61 },
+      { "site": "trevallyn", "coarseMs": 2095, "coarseTiles": 1008, "coarseSamples": 292681, "coarseKB": 1143.3, "fineMs": 172, "fineTiles": 4, "fineSamples": 15625, "fineKB": 61 },
+      { "site": "st-patricks-valley", "coarseMs": 2184, "coarseTiles": 1008, "coarseSamples": 292681, "coarseKB": 1143.3, "fineMs": 54, "fineTiles": 4, "fineSamples": 15625, "fineKB": 61 },
+      { "site": "launceston-cbd", "coarseMs": 2091, "coarseTiles": 972, "coarseSamples": 292681, "coarseKB": 1143.3, "fineMs": 81, "fineTiles": 2, "fineSamples": 15625, "fineKB": 61 }
+    ]
+  },
+  "referenceConvergence": [
+    { "site": "launceston-cbd", "refAPositions": 14851, "refBPositions": 29701, "medianDeg": 0.001, "p95Deg": 0.012, "maxDeg": 0.041 },
+    { "site": "trevallyn", "refAPositions": 14851, "refBPositions": 29701, "medianDeg": 0, "p95Deg": 0.002, "maxDeg": 0.009 },
+    { "site": "st-patricks-valley", "refAPositions": 14851, "refBPositions": 29701, "medianDeg": 0, "p95Deg": 0.236, "maxDeg": 0.297 },
+    { "site": "hobart-kunanyi", "refAPositions": 14851, "refBPositions": 29701, "medianDeg": 0.001, "p95Deg": 0.023, "maxDeg": 0.045 }
+  ],
+  "candidateSummaryCorrectedRule": [
+    { "candidate": "grid-15m+near200m", "pooledP95": 0.13, "pooledMedian": 0.017, "within05": 99.8, "worstPointP95": 0.408, "max": 0.718, "minuteP95": 0, "minuteMax": 5, "within5Pct": 100, "within10Pct": 100, "steepWorstMin": 5, "pass": "all" },
+    { "candidate": "grid-30m+near200m", "pooledP95": 0.137, "pooledMedian": 0.019, "within05": 99.8, "worstPointP95": 0.408, "max": 0.718, "minuteP95": 5, "minuteMax": 5, "within5Pct": 100, "within10Pct": 100, "steepWorstMin": 5, "pass": "all" },
+    { "candidate": "grid-15m+near100m", "pooledP95": 0.146, "pooledMedian": 0.017, "within05": 99.9, "worstPointP95": 0.339, "max": 0.712, "minuteP95": 0, "minuteMax": 5, "within5Pct": 100, "within10Pct": 100, "steepWorstMin": 5, "pass": "all" },
+    { "candidate": "grid-30m+near100m", "pooledP95": 0.158, "pooledMedian": 0.019, "within05": 99.9, "worstPointP95": 0.339, "max": 0.712, "minuteP95": 5, "minuteMax": 5, "within5Pct": 100, "within10Pct": 100, "steepWorstMin": 5, "pass": "all" },
+    { "candidate": "grid-15m+near50m", "pooledP95": 0.165, "within05": 99.5, "worstPointP95": 0.632, "max": 0.953, "minuteMax": 5, "within5Pct": 100, "steepWorstMin": 5, "pass": "all" },
+    { "candidate": "grid-30m+near50m", "pooledP95": 0.18, "within05": 99.3, "worstPointP95": 1.219, "max": 1.522, "minuteMax": 5, "within5Pct": 100, "steepWorstMin": 5, "pass": "all" },
+    { "candidate": "grid-15m+near25m", "pooledP95": 0.475, "within05": 95.3, "worstPointP95": 2.11, "max": 2.815, "minuteMax": 10, "within5Pct": 96.7, "steepWorstMin": 10, "pass": "all" },
+    { "candidate": "grid-30m+near25m", "pooledP95": 0.579, "within05": 93.9, "worstPointP95": 2.158, "max": 2.835, "minuteMax": 10, "within5Pct": 95, "steepWorstMin": 10, "pass": "90/5+steep" },
+    { "candidate": "grid-15m", "pooledP95": 2.242, "within05": 69.5, "worstPointP95": 3.778, "max": 4.425, "minuteP95": 20, "minuteMax": 25, "within5Pct": 75, "within10Pct": 86.7, "steepWorstMin": 25, "pass": "none" },
+    { "candidate": "grid-30m", "pooledP95": 3.493, "within05": 54.8, "worstPointP95": 4.422, "max": 5.207, "minuteP95": 30, "minuteMax": 45, "within5Pct": 61.7, "within10Pct": 68.3, "steepWorstMin": 45, "pass": "none" }
+  ],
+  "combinationRuleFinding": {
+    "point": "st-patricks-valley@5",
+    "gridMarchFromSpacing": { "p95": 1.186, "max": 1.616, "within05": 78.7, "minuteErr": 5 },
+    "gridMarchFromRefineRadius": { "p95": 0.097, "max": 0.396, "within05": 100, "minuteErr": 0 },
+    "nearFieldAlone": { "p95": 13.144, "max": 13.49, "within05": 69.3 }
+  },
+  "fineGridSweep": [
+    { "site": "st-patricks-valley", "fineSpacing": 5, "samples": 3969, "buildMs": 9, "tiles": 4, "kb": 15.5, "worstP95": 1.192, "worstMax": 1.41, "worstMinuteErr": 5 },
+    { "site": "st-patricks-valley", "fineSpacing": 2.5, "samples": 15625, "buildMs": 26, "tiles": 4, "kb": 61, "worstP95": 0.536, "worstMax": 1.123, "worstMinuteErr": 5 },
+    { "site": "st-patricks-valley", "fineSpacing": 1, "samples": 96721, "buildMs": 176, "tiles": 4, "kb": 377.8, "worstP95": 0.838, "worstMax": 1.28, "worstMinuteErr": 5 },
+    { "site": "hobart-kunanyi", "fineSpacing": 5, "samples": 3969, "buildMs": 112, "tiles": 4, "kb": 15.5, "worstP95": 0.707, "worstMax": 0.831, "worstMinuteErr": 5 },
+    { "site": "hobart-kunanyi", "fineSpacing": 2.5, "samples": 15625, "buildMs": 296, "tiles": 4, "kb": 61, "worstP95": 0.431, "worstMax": 0.82, "worstMinuteErr": 5 },
+    { "site": "hobart-kunanyi", "fineSpacing": 1, "samples": 96721, "buildMs": 1820, "tiles": 4, "kb": 377.8, "worstP95": 0.799, "worstMax": 1.153, "worstMinuteErr": 5 }
+  ],
+  "perPointVsSharedRefinement": {
+    "perPoint": { "p95Max": 0.339, "p95Mean": 0.153, "maxMax": 0.712, "minuteMax": 5, "samplesPerPoint": 3811, "msMean": 34.63, "msMax": 72.9 },
+    "sharedFine5m": { "p95Max": 1.192, "p95Mean": 0.368, "maxMax": 1.41, "minuteMax": 5, "samplesPerSite": 3969, "msRange": [47, 121], "tiles": [2, 4], "kb": 15.5 }
+  },
+  "observerHeightTest": {
+    "hypothesis": "Shared-fine residual error caused by interpolated observer height",
+    "result": "REFUTED. Direct observer sample changed worst p95 from 1.192 to 1.218 deg (no improvement).",
+    "observerHeightErrors": [
+      { "pt": "st-patricks-valley@0", "err30m": 0, "err15m": 0 },
+      { "pt": "st-patricks-valley@5", "err30m": -0.55, "err15m": -0.45 },
+      { "pt": "st-patricks-valley@10", "err30m": -0.33, "err15m": -0.13 },
+      { "pt": "st-patricks-valley@25", "err30m": -0.22, "err15m": -0.12 },
+      { "pt": "st-patricks-valley@50", "err30m": -0.04, "err15m": 0 }
+    ]
+  },
+  "failures": [
+    { "scenario": "1 whole request fails", "threw": false, "requested": 292681, "missing": 292681, "coverage": 0, "unknownBins": 180, "exactlyZeroBins": 0 },
+    { "scenario": "2 30% of samples missing", "threw": false, "requested": 292681, "missing": 87860, "coverage": 0, "unknownBins": 180, "exactlyZeroBins": 0 },
+    { "scenario": "5 20% invalid heights", "threw": false, "requested": 292681, "invalid": 58418, "coverage": 0.7056, "unknownBins": 53, "exactlyZeroBins": 0 },
+    { "scenario": "3 near fails, distant succeeds", "threw": false, "requested": 3811, "missing": 3811, "coverage": 0.7056, "unknownBins": 53, "exactlyZeroBins": 0 },
+    { "scenario": "4 distant fails, near succeeds", "threw": false, "requested": 296492, "missing": 292544, "coverage": 0.7056, "unknownBins": 53, "exactlyZeroBins": 0 },
+    { "scenario": "6 overlapping requests for two sites", "threw": false, "gridsIndependent": true, "site1Coverage": 1, "site2Coverage": 1 }
+  ],
+  "silentDistantFailure": {
+    "point": "hobart-kunanyi@0",
+    "healthy": { "p95": 0.163, "max": 0.477, "coverage": 0.7056, "minuteErrors": [0, 0, 0] },
+    "distantFailed": { "p95": 0.748, "max": 1.158, "coverage": 0.7056, "minuteErrors": [0, 0, 0] },
+    "finding": "Coverage and daily minutes identical; profile measurably worse. A distant-band failure is invisible to coverage."
+  },
+  "scaling": [
+    { "field": "60 m", "spacingMeters": 2, "profiles": 961, "measuredPerProfileMs": 0.314, "gridBuildMs": 2048.9, "gridOnlyTotalMs": 2350.71, "withPerPointRefineMs": 77116.51 },
+    { "field": "150 m", "spacingMeters": 5, "profiles": 961, "measuredPerProfileMs": 0.258, "gridBuildMs": 2048.9, "gridOnlyTotalMs": 2296.66, "withPerPointRefineMs": 51884.26 },
+    { "field": "500 m", "spacingMeters": 25, "profiles": 441, "measuredPerProfileMs": 0.338, "gridBuildMs": 2048.9, "gridOnlyTotalMs": 2197.74, "withPerPointRefineMs": 25085.64 }
+  ],
+  "perPointDetail": [
+    { "pt": "st-patricks-valley@25", "p95": 0.536, "max": 1.123, "within05": 94.5, "discBins": 18, "discMax": 1.123, "maxMin": 0 },
+    { "pt": "hobart-kunanyi@0", "p95": 0.431, "max": 0.82, "within05": 96.9, "discBins": 3, "discMax": 0.26, "maxMin": 0 },
+    { "pt": "hobart-kunanyi@5", "p95": 0.36, "max": 0.727, "within05": 97.6, "discBins": 3, "discMax": 0.314, "maxMin": 0 },
+    { "pt": "st-patricks-valley@5", "p95": 0.334, "max": 0.511, "within05": 99.2, "discBins": 16, "discMax": 0.044, "maxMin": 0 },
+    { "pt": "trevallyn@0", "p95": 0.316, "max": 0.433, "within05": 100, "discBins": 0, "discMax": null, "maxMin": 0 },
+    { "pt": "st-patricks-valley@0", "p95": 0.307, "max": 0.591, "within05": 98.4, "discBins": 4, "discMax": 0.207, "maxMin": 0 },
+    { "pt": "hobart-kunanyi@10", "p95": 0.281, "max": 0.385, "within05": 100, "discBins": 3, "discMax": 0.27, "maxMin": 5 },
+    { "pt": "hobart-kunanyi@25", "p95": 0.242, "max": 0.414, "within05": 100, "discBins": 0, "discMax": null, "maxMin": 0 },
+    { "pt": "trevallyn@50", "p95": 0.231, "max": 0.26, "within05": 100, "discBins": 0, "discMax": null, "maxMin": 5 },
+    { "pt": "st-patricks-valley@50", "p95": 0.184, "max": 0.496, "within05": 100, "discBins": 39, "discMax": 0.365, "maxMin": 5 },
+    { "pt": "st-patricks-valley@10", "p95": 0.178, "max": 0.381, "within05": 100, "discBins": 19, "discMax": 0.057, "maxMin": 0 },
+    { "pt": "launceston-cbd@50", "p95": 0.16, "max": 0.308, "within05": 100, "discBins": 10, "discMax": 0.289, "maxMin": 0 },
+    { "pt": "trevallyn@5", "p95": 0.156, "max": 0.219, "within05": 100, "discBins": 0, "discMax": null, "maxMin": 5 },
+    { "pt": "launceston-cbd@25", "p95": 0.148, "max": 0.311, "within05": 100, "discBins": 11, "discMax": 0.21, "maxMin": 5 },
+    { "pt": "launceston-cbd@5", "p95": 0.12, "max": 0.292, "within05": 100, "discBins": 11, "discMax": 0.175, "maxMin": 0 },
+    { "pt": "launceston-cbd@10", "p95": 0.119, "max": 0.296, "within05": 100, "discBins": 11, "discMax": 0.168, "maxMin": 5 },
+    { "pt": "launceston-cbd@0", "p95": 0.118, "max": 0.287, "within05": 100, "discBins": 10, "discMax": 0.216, "maxMin": 0 },
+    { "pt": "trevallyn@10", "p95": 0.117, "max": 0.154, "within05": 100, "discBins": 0, "discMax": null, "maxMin": 0 },
+    { "pt": "hobart-kunanyi@50", "p95": 0.102, "max": 0.277, "within05": 100, "discBins": 2, "discMax": 0.145, "maxMin": 0 },
+    { "pt": "trevallyn@25", "p95": 0.092, "max": 0.149, "within05": 100, "discBins": 0, "discMax": null, "maxMin": 5 }
+  ]
+}

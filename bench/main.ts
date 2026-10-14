@@ -1,12 +1,13 @@
 /** Benchmark page entry. Development only — see `terrainHorizon.ts`. */
 
 import * as bench from "./run";
+import * as phase3b from "./phase3bRun";
 
 const out = document.getElementById("out") as HTMLPreElement;
 const controls = document.getElementById("controls") as HTMLDivElement;
 
 function render() {
-  out.textContent = bench.log.join("\n") || "idle";
+  out.textContent = [...bench.log, ...phase3b.log].join("\n") || "idle";
   out.scrollTop = out.scrollHeight;
 }
 
@@ -20,6 +21,11 @@ const stages: [string, () => Promise<unknown>][] = [
   ["Field", () => bench.stageFieldProjection()],
   ["Shared grid", () => bench.stageGridAlternative("cataract-gorge")],
   ["Failures", () => bench.stageFailures()],
+  ["3B convergence", () => phase3b.stageConvergence()],
+  ["3B candidates", () => phase3b.stageCandidates()],
+  ["3B shared refine", () => phase3b.stageSharedRefinement()],
+  ["3B failures", () => phase3b.stageFailures()],
+  ["3B scaling", () => phase3b.stageScaling()],
 ];
 
 for (const [label, fn] of stages) {
@@ -44,8 +50,10 @@ for (const [label, fn] of stages) {
 declare global {
   interface Window {
     BENCH: typeof bench;
+    P3B: typeof phase3b;
   }
 }
 
 window.BENCH = bench;
+window.P3B = phase3b;
 render();
