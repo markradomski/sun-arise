@@ -445,8 +445,9 @@ input[type="date"]:focus {
 }
 
 @media (max-width: 700px) {
-  /* The panel is bottom-anchored on narrow screens, so diagnostics move clear. */
-  .terrain-toggle, .terrain-panel { top: 16px; left: 16px; right: auto; bottom: auto; }
+  /* Bottom left, clear of the panel's collapse toggle in the top left and of
+     the Netlify badge bottom right. Raised above the Cesium credit line. */
+  .terrain-toggle, .terrain-panel { bottom: 42px; left: 16px; right: auto; top: auto; }
   .terrain-panel { width: min(230px, calc(100vw - 32px)); }
 }
 
