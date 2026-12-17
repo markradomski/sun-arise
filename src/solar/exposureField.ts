@@ -4,6 +4,7 @@ import {
   type BoxOccluder,
   type SunTimeline,
 } from "./exposure";
+import type { SkyVisibility } from "./horizon";
 
 /**
  * Direct-sun exposure for a set of sample points sharing one sun timeline.
@@ -54,10 +55,16 @@ export function meanMinutes(field: ExposureField): number {
   return total / field.pointCount;
 }
 
+/**
+ * `visibility` is optional and indexed by point, so one profile can serve a
+ * whole cluster without being copied. Omitting it leaves the result identical
+ * to a run with no terrain modelled at all.
+ */
 export function exposureField(
   points: GeoPosition[],
   occluders: BoxOccluder[],
   timeline: SunTimeline,
+  visibility?: SkyVisibility,
 ): ExposureField {
   const started = performance.now();
   const minutes = new Float32Array(points.length);
@@ -66,7 +73,12 @@ export function exposureField(
   let max = Number.NEGATIVE_INFINITY;
 
   for (let i = 0; i < points.length; i += 1) {
-    const value = directSunMinutes(points[i], occluders, timeline);
+    const value = directSunMinutes(
+      points[i],
+      occluders,
+      timeline,
+      visibility?.profileFor(i),
+    );
     minutes[i] = value;
     if (value < min) min = value;
     if (value > max) max = value;
